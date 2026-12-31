@@ -1,0 +1,4 @@
+const N='werkstatt-2.7-da6d751e',F=["./", "index.html", "app.webmanifest", "symbol-180.png", "symbol-192.png", "symbol-512.png", "lib/fflate.js", "lib/jspdf.js", "lib/qrcode.js", "lib/three.js", "schrift/barlow-ext.woff2", "schrift/barlow.woff2", "schrift/geist-ext.woff2", "schrift/geist.woff2"];
+addEventListener('install',e=>e.waitUntil(caches.open(N).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'}))))));
+addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('werkstatt-')&&x!==N).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;e.respondWith(caches.open(N).then(async c=>await c.match(e.request.mode==='navigate'?'index.html':e.request,{ignoreSearch:true})||fetch(e.request)))});
